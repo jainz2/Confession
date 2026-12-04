@@ -125,11 +125,7 @@ section.container:target>form.flip {
 	-moz-transform: rotateY(0deg);
 }
 
-.no-csstransforms3d section.container:target>form.flip>.back {
-	display: none;
-}
-
-/* lid */
+/* 信封盖 */
 .container#lid {
 	position: relative;
 	width: 100%;
@@ -143,12 +139,6 @@ section.container:target>form.flip {
 	-moz-transition: z-index 0s 1s;
 }
 
-.no-csstransforms3d .container#lid {
-	transition: none;
-	-webkit-transition: none;
-	-moz-transition: none;
-}
-
 #content:target .container#lid {
 	z-index: -1;
 	transition: z-index 0s .5s;
@@ -156,28 +146,9 @@ section.container:target>form.flip {
 	-moz-transition: z-index 0s .5s;
 }
 
-.no-csstransforms3d #content:target .container#lid {
-	transition: none;
-	-webkit-transition: none;
-	-moz-transition: none;
-}
-
-.no-csstransforms3d .container#lid .back {
-	display: none;
-}
-
-.no-csstransforms3d #content:target .container#lid .back {
-	display: block;
-	top: -150px;
-}
-
-/* flip */
 #lid .flip {
 	width: 100%;
 	height: 100%;
-}
-
-#lid .flip {
 	position: absolute;
 	transform-style: preserve-3d;
 	-webkit-transform-style: preserve-3d;
@@ -281,80 +252,62 @@ section.container>form.flip>.front {
 /* data */
 #data {
 	height: 100%;
-	overflow: visible; /* 去掉滚动条 */
+	overflow: visible; /* 去滚动 */
 	touch-action: auto;
 	padding-bottom: 50px;
 }
 
-/* letter */
+/* letter 抽拉与折叠动画核心 */
 #letter {
 	background: #fafafa;
 	width: 90%;
-	height: 760px; /* 固定高度 */
+	height: 760px; /* 展开后的固定高度 */
 	position: absolute;
 	left: 5%;
 	top: 5%;
-	z-index: -1; /* 藏在信封后盖下面 */
-	opacity: 0; /* 彻底隐身 */
-	/* 初始时缩在信封内部，不占外面的视觉空间 */
-	transform: scale(0.1) translateY(0); 
-	-webkit-transform: scale(0.1) translateY(0);
+	z-index: -1; /* 藏在信封下 */
+	opacity: 0; /* 初始隐藏 */
+	transform: translateY(150%); /* 初始塞在最底部之外 */
+	-webkit-transform: translateY(150%);
 	transition: 0s;
 }
 
 #content:target #letter {
-	z-index: 10; /* 浮到最顶层 */
+	z-index: 10;
 	opacity: 1;
-	animation: pullOut 1.4s 1s forwards;
-	-webkit-animation: pullOut 1.4s 1s forwards;
+	/* 动画：1.6秒，延迟0.8秒等盖子打开 */
+	animation: unfoldAndFloat 1.6s 0.8s forwards cubic-bezier(0.25, 1, 0.5, 1);
+	-webkit-animation: unfoldAndFloat 1.6s 0.8s forwards cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-@keyframes pullOut {
-	0% {
-		transform: scale(1) translateY(100%);
-	}
-	55% {
-		/* 向上抽离，超过顶部 */
-		transform: scale(1) translateY(-100%);
-	}
-	100% {
-		/* 回落到垂直居中位置 */
-		transform: scale(1) translateY(-25%);
-	}
-}
-
-#letter .container {
-	position: absolute;
-	width: 100%;
-	perspective: 800px;
-	-webkit-perspective: 800px;
-	-moz-perspective: 800px;
-	top: 0;
-	left: 0;
-	transition: 0s 0s;
-	-webkit-transition: 0s 0s;
-	-moz-transition: 0s 0s;
-	z-index: 1;
-}
-
+/* 让信纸默认带有对折属性（隐藏上半部分） */
 #letter .flip {
 	width: 100%;
 	height: 100%;
-}
-
-#letter .flip {
 	position: absolute;
 	transform-style: preserve-3d;
 	-webkit-transform-style: preserve-3d;
-	-moz-transform-style: preserve-3d;
-	transition: transform 0.5s 0s;
-	-webkit-transition: -webkit-transform 0.5s 0s;
-	-moz-transition: -moz-transform 0.5s 0s;
-	transform-origin: left top;
-	-webkit-transform-origin: left top;
-	-moz-transform-origin: left top;
+	transform-origin: center top; /* 从中间折叠 */
+	-webkit-transform-origin: center top;
+	/* 折叠状态：高度压扁，且不可见 */
+	transform: scaleY(0.5) rotateX(-180deg); 
+	-webkit-transform: scaleY(0.5) rotateX(-180deg);
+	transition: transform 0.5s 0s, opacity 0.1s 0s;
+	-webkit-transition: -webkit-transform 0.5s 0s, opacity 0.1s 0s;
+	opacity: 0;
 }
 
+/* 打开后：信纸展开，通过延迟实现先抽出后展开 */
+#content:target #letter .flip {
+	opacity: 1;
+	/* 延迟0.8秒再展开（等抽出动作做完） */
+	transition: transform 0.8s 0.8s, opacity 0s 0.8s;
+	-webkit-transition: -webkit-transform 0.8s 0.8s, opacity 0s 0.8s;
+	transform: scaleY(1) rotateX(0deg);
+	-webkit-transform: scaleY(1) rotateX(0deg);
+}
+
+/* 信纸前后两面设置 */
 #letter .flip>.front,
 #letter .flip>.back {
 	position: absolute;
@@ -362,32 +315,11 @@ section.container>form.flip>.front {
 	height: 100%;
 	backface-visibility: hidden;
 	-webkit-backface-visibility: hidden;
-	-moz-backface-visibility: hidden;
 }
 
 #letter .flip>.back {
 	transform: rotateX(180deg);
 	-webkit-transform: rotateX(180deg);
-	-moz-transform: rotateX(180deg);
-}
-
-#content:target #letter .flip {
-	transform: rotateX(180deg);
-	-webkit-transform: rotateX(180deg);
-	-moz-transform: rotateX(180deg);
-	transition-duration: 0.5s;
-	-webkit-transition-duration: 0.5s;
-	-moz-transition-duration: 0.5s;
-	transition-delay: 1s;
-	-webkit-transition-delay: 1s;
-	-moz-transition-delay: 1s;
-}
-
-#content:target #letter .container {
-	z-index: -1;
-	transition: z-index 0s 1.5s;
-	-webkit-transition: z-index 0s 1.5s;
-	-moz-transition: z-index 0s 1.5s;
 }
 
 #letter .flip .front {
@@ -395,23 +327,30 @@ section.container>form.flip>.front {
 	box-shadow: 0 2px 3px 0 rgba(0, 0, 0, 0.2);
 }
 
-.no-csstransforms3d #content:target #letter .flip .front {
-	display: none;
-}
-
 #letter .flip .back {
 	background: #fafafa;
 	background: -webkit-linear-gradient(top, #fafafa 90%, #f7f7f7 100%);
 	background: -moz-linear-gradient(top, #fafafa 80%, #f7f7f7 100%);
 	padding: 60px 40px 40px;
-	font-size: 32px; /* 字号 32px */
+	font-size: 32px;
 	line-height: 1.7;
 	border-bottom: 1px solid rgba(255, 255, 255, 0.5);
 	box-shadow: 0 -5px 8px -4px rgba(0, 0, 0, 0.15);
 }
 
-.no-csstransforms3d #content:target #letter .flip .back {
-	top: -140px;
+/* 复合动画：先往上抽出，再回落居中 */
+@keyframes unfoldAndFloat {
+	0% {
+		transform: translateY(150%);
+	}
+	50% {
+		/* 冲到信封外上方 */
+		transform: translateY(-100%);
+	}
+	100% {
+		/* 回落叠在信封上 */
+		transform: translateY(-20%);
+	}
 }
 
 .letter {
