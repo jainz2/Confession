@@ -280,9 +280,10 @@ section.container>form.flip>.front {
 
 /* data */
 #data {
-	height: 210px;
-	overflow-y: auto;
-	touch-action: pan-y;
+	height: 100%;
+	overflow: visible;
+	touch-action: auto;
+	padding-bottom: 40px;   /* 给落款留点底部空间 */
 }
 
 #data::-webkit-scrollbar {
@@ -303,7 +304,7 @@ section.container>form.flip>.front {
 #letter {
 	background: #fafafa;
 	width: 90%;
-	height: 95%;
+	height: 620px;   /* 固定高度，按你的诗长度调 */
 	position: absolute;
 	left: 5%;
 	top: 5%;
@@ -315,7 +316,8 @@ section.container>form.flip>.front {
 }
 
 #content:target #letter {
-	top: -40%;
+	top: -100%;
+	z-index: 10;
 	transition: .5s .5s;
 	-webkit-transition: .5s .5s;
 	-moz-transition: .5s .5s;
@@ -402,9 +404,9 @@ section.container>form.flip>.front {
 	background: #fafafa;
 	background: -webkit-linear-gradient(top, #fafafa 90%, #f7f7f7 100%);
 	background: -moz-linear-gradient(top, #fafafa 80%, #f7f7f7 100%);
-	padding: 40px 40px 0;
-	font-size: 18px;
-	line-height: 1.4;
+	padding: 40px 40px 20px;
+	font-size: 22px;
+	line-height: 1.8;
 	border-bottom: 1px solid rgba(255, 255, 255, 0.5);
 	box-shadow: 0 -5px 8px -4px rgba(0, 0, 0, 0.15);
 }
