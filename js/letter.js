@@ -45,7 +45,10 @@ $("#open").click(function () {
 		new Typed('.letter', {
 			strings: [
 				"^1000",
-				content.body + "<br><br><p style='float:right; display:block; width:auto;'>^1000" + content.signature + "</p>"
+				content.salutation + "<br><br>" + 
+				content.body + 
+				"<br><br><br>" + // 这里多加一个换行，给落款留出足够的垂直空间
+				"<p style='text-align:right; display:block; margin-top:20px;'>^1000" + content.signature + "</p>"
 			],
 			typeSpeed: 100,
 			backSpeed: 50
