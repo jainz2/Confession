@@ -45,9 +45,7 @@ $("#open").click(function () {
 		new Typed('.letter', {
 			strings: [
 				"^1000",
-				content.salutation + "<br><br>" +
-				content.body + "<br><br><p style='float:right; display:block; width:" +
-				content.sign + "px;'>^1000" + content.signature + "</p>"
+				content.body + "<br><br><p style='float:right; display:block; width:auto;'>^1000" + content.signature + "</p>"
 			],
 			typeSpeed: 100,
 			backSpeed: 50
