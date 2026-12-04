@@ -7,18 +7,23 @@
         transform-origin: center center;
     }
 
-    /* 信纸字体调大 */
-    #letter .flip .back {
-        font-size: 72px;
-        line-height: 3.2;
+    /* 信纸字体：覆盖 .back 本身、里面的 p、Typed.js 生成的 span */
+    #letter .flip .back,
+    #letter .flip .back p,
+    #letter .flip .back p.letter,
+    #letter .flip .back .letter,
+    #letter .flip .back span,
+    #data .letter,
+    #data .letter span {
+        font-size: 36px !important;
+        line-height: 1.7 !important;
     }
 
-    /* 信纸可显示区域调高，防止字大了被截断 */
+    /* 信纸可显示区域调高 */
     #data {
-        height: 700px;
+        height: 420px !important;
     }
 
-    /* 防止放大后手机横向溢出 */
     body {
         overflow-x: hidden;
     }
