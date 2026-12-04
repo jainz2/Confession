@@ -281,7 +281,7 @@ section.container>form.flip>.front {
 /* data */
 #data {
 	height: 100%;
-	overflow: visible;
+	overflow: visible; /* 去掉滚动条 */
 	touch-action: auto;
 	padding-bottom: 50px;
 }
@@ -290,32 +290,36 @@ section.container>form.flip>.front {
 #letter {
 	background: #fafafa;
 	width: 90%;
-	height: 760px;
+	height: 760px; /* 固定高度 */
 	position: absolute;
 	left: 5%;
-	top: 100%;
-	z-index: -1;
-	transition: 0s 0s;
-	-webkit-transition: .5s .5s;
-	-moz-transition: .5s .5s;
-	-o-transition: 0s 0s;
+	top: 5%;
+	z-index: -1; /* 藏在信封后盖下面 */
+	opacity: 0; /* 彻底隐身 */
+	/* 初始时缩在信封内部，不占外面的视觉空间 */
+	transform: scale(0.1) translateY(0); 
+	-webkit-transform: scale(0.1) translateY(0);
+	transition: 0s;
 }
 
 #content:target #letter {
-	z-index: 10;
+	z-index: 10; /* 浮到最顶层 */
+	opacity: 1;
 	animation: pullOut 1.4s 1s forwards;
 	-webkit-animation: pullOut 1.4s 1s forwards;
 }
 
 @keyframes pullOut {
 	0% {
-		top: 100%;
+		transform: scale(1) translateY(100%);
 	}
 	55% {
-		top: -105%;
+		/* 向上抽离，超过顶部 */
+		transform: scale(1) translateY(-100%);
 	}
 	100% {
-		top: -32%;
+		/* 回落到垂直居中位置 */
+		transform: scale(1) translateY(-25%);
 	}
 }
 
@@ -399,8 +403,8 @@ section.container>form.flip>.front {
 	background: #fafafa;
 	background: -webkit-linear-gradient(top, #fafafa 90%, #f7f7f7 100%);
 	background: -moz-linear-gradient(top, #fafafa 80%, #f7f7f7 100%);
-	padding: 60px 50px 40px;
-	font-size: 32px;
+	padding: 60px 40px 40px;
+	font-size: 32px; /* 字号 32px */
 	line-height: 1.7;
 	border-bottom: 1px solid rgba(255, 255, 255, 0.5);
 	box-shadow: 0 -5px 8px -4px rgba(0, 0, 0, 0.15);
