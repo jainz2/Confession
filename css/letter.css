@@ -283,32 +283,18 @@ section.container>form.flip>.front {
 	height: 100%;
 	overflow: visible;
 	touch-action: auto;
-	padding-bottom: 40px;   /* 给落款留点底部空间 */
-}
-
-#data::-webkit-scrollbar {
-	width: 11px;
-}
-
-#data::-webkit-scrollbar-thumb {
-	background: #908172;
-	border-radius: 5px;
-}
-
-#data::-webkit-scrollbar-track {
-	border-radius: 10px;
-	background-color: #eae1d5;
+	padding-bottom: 50px;
 }
 
 /* letter */
 #letter {
 	background: #fafafa;
 	width: 90%;
-	height: 620px;   /* 固定高度，按你的诗长度调 */
+	height: 760px;
 	position: absolute;
 	left: 5%;
-	top: 5%;
-	z-index: 0;
+	top: 100%;
+	z-index: -1;
 	transition: 0s 0s;
 	-webkit-transition: .5s .5s;
 	-moz-transition: .5s .5s;
@@ -316,12 +302,21 @@ section.container>form.flip>.front {
 }
 
 #content:target #letter {
-	top: -100%;
 	z-index: 10;
-	transition: .5s .5s;
-	-webkit-transition: .5s .5s;
-	-moz-transition: .5s .5s;
-	-o-transition: .5s .5s;
+	animation: pullOut 1.4s 1s forwards;
+	-webkit-animation: pullOut 1.4s 1s forwards;
+}
+
+@keyframes pullOut {
+	0% {
+		top: 100%;
+	}
+	55% {
+		top: -105%;
+	}
+	100% {
+		top: -32%;
+	}
 }
 
 #letter .container {
@@ -404,9 +399,9 @@ section.container>form.flip>.front {
 	background: #fafafa;
 	background: -webkit-linear-gradient(top, #fafafa 90%, #f7f7f7 100%);
 	background: -moz-linear-gradient(top, #fafafa 80%, #f7f7f7 100%);
-	padding: 40px 40px 20px;
-	font-size: 22px;
-	line-height: 1.8;
+	padding: 60px 50px 40px;
+	font-size: 32px;
+	line-height: 1.7;
 	border-bottom: 1px solid rgba(255, 255, 255, 0.5);
 	box-shadow: 0 -5px 8px -4px rgba(0, 0, 0, 0.15);
 }
