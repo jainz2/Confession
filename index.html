@@ -1,17 +1,24 @@
 <!DOCTYPE html>
 <html>
 <style>
+    /* 信封整体放大 40% */
     section.container {
         transform: scale(1.4);
         transform-origin: center center;
     }
+
+    /* 信纸字体调大 */
     #letter .flip .back {
-        font-size: 22px;
+        font-size: 30px;
         line-height: 1.6;
     }
+
+    /* 信纸可显示区域调高，防止字大了被截断 */
     #data {
-        height: 280px;
+        height: 380px;
     }
+
+    /* 防止放大后手机横向溢出 */
     body {
         overflow-x: hidden;
     }
